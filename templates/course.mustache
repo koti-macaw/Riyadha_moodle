@@ -1,0 +1,1609 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+    RemUI Kids - Child theme of RemUI
+    @package theme_remui_kids
+    @copyright (c) 2025 Kodeit
+    @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+}}
+{{!
+    @template theme_remui_kids/course
+
+    Kids-friendly course template with horizontal card-based sections.
+
+    Context variables required for this template:
+    * sitename - The name of the site
+    * output - The core renderer for the page
+    * bodyattributes - attributes for the body tag as a string of html attributes
+    * sidepreblocks - HTML for the blocks
+    * hasblocks - true if there are blocks on this page
+    * courseindexopen - true if the nav drawer should be open on page load
+    * regionmainsettingsmenu - HTML for the region main settings menu
+    * hasregionmainsettingsmenu - There is a region main settings menu on this page.
+    * custom_course_cards - true if we should show custom course cards
+    * course_sections - array of course section data
+}}
+{{> theme_remui/common_start}}
+
+<div id="page-content" class="pb-4 d-print-block">
+    <div id="region-main-box">
+        {{#hasregionmainsettingsmenu}}
+        <div id="region-main-settings-menu" class="d-print-none">
+            <div> {{{ regionmainsettingsmenu }}} </div>
+        </div>
+        {{/hasregionmainsettingsmenu}}
+        <section id="region-main" aria-label="{{#str}}content{{/str}}">
+            {{#hasregionmainsettingsmenu}}
+                <div class="region_main_settings_menu_proxy"></div>
+            {{/hasregionmainsettingsmenu}}
+            {{{ output.course_content_header }}}
+            {{#headercontent}}
+                {{> core/activity_header }}
+            {{/headercontent}}
+            {{#overflow}}
+                <div class="container-fluid tertiary-navigation">
+                    <div class="navitem">
+                        {{> core/url_select}}
+                    </div>
+                </div>
+            {{/overflow}}
+
+            {{#professional_course_store}}
+            <!-- SIMPLE COURSE OVERVIEW -->
+            <div class="fullscreen-premium-learning">
+                <!-- Course Hero Section -->
+                <div class="premium-hero-section">
+                    <!-- View Toggle Controls -->
+                    
+                    
+                    <div class="hero-content-wrapper" id="course-content">
+                        <div class="hero-left-column">
+                            <div class="course-title-section">
+                                <h1 class="course-title">{{{course.fullname}}}</h1>
+                            </div>
+                            
+                            <div class="course-details-grid">
+                                <div class="detail-card progress-card">
+                                    <div class="card-icon">
+                                        <i class="fa fa-chart-line" aria-hidden="true"></i>
+                                    </div>
+                                    <div class="card-content">
+                                        <div class="card-value">{{course_store_data.progress_percentage}}%</div>
+                                        <div class="card-label">PROGRESS</div>
+                                        <div class="progress-indicator">
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: {{course_store_data.progress_percentage}}%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="detail-card sections-card">
+                                    <div class="card-icon">
+                                        <i class="fa fa-list-alt" aria-hidden="true"></i>
+                                    </div>
+                                    <div class="card-content">
+                                        <div class="card-value">{{course_store_data.completed_sections}}/{{course_store_data.total_sections}}</div>
+                                        <div class="card-label">SECTIONS</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="action-buttons">
+                                <button class="btn-begin-learning">
+                                    <div class="btn-icon">
+                                        <i class="fa fa-play" aria-hidden="true"></i>
+                                    </div>
+                                    <span>Start Learning</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="hero-right-column">
+                            <div class="learning-analytics-section">
+                                <div class="analytics-header">
+                                    <h3>Course Progress</h3>
+                                </div>
+                                
+                                <div class="analytics-cards-grid">
+                                    <div class="analytics-card">
+                                        <div class="card-icon">
+                                            <i class="fa fa-check-circle" aria-hidden="true"></i>
+                                        </div>
+                                        <div class="card-content">
+                                            <div class="card-value">{{course_store_data.completed_sections}}</div>
+                                            <div class="card-label">Completed</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="analytics-card">
+                                        <div class="card-icon">
+                                            <i class="fa fa-clock" aria-hidden="true"></i>
+                                        </div>
+                                        <div class="card-content">
+                                            <div class="card-value">{{course_store_data.study_time}}</div>
+                                            <div class="card-label">Study Time</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="analytics-card">
+                                        <div class="card-icon">
+                                            <i class="fa fa-list-alt" aria-hidden="true"></i>
+                                        </div>
+                                        <div class="card-content">
+                                            <div class="card-value">{{course_store_data.total_sections}}</div>
+                                            <div class="card-label">Total Sections</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="analytics-card">
+                                        <div class="card-icon">
+                                            <i class="fa fa-fire" aria-hidden="true"></i>
+                                        </div>
+                                        <div class="card-content">
+                                            <div class="card-value">{{course_store_data.learning_streak}}</div>
+                                            <div class="card-label">Day Streak</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Enhanced Learning Analytics Dashboard -->
+                <div class="enhanced-analytics-dashboard">
+                
+
+                <!-- NEXT-GENERATION SECTIONS SHOWCASE -->
+                <div class="nextgen-sections-showcase">
+                    <div class="showcase-background-effects">
+                        <div class="geometric-patterns"></div>
+                        <div class="light-beams"></div>
+                        <div class="holographic-grid"></div>
+                    </div>
+                    
+                <div class="container-fluid">
+                        <div class="enhanced-modules-header">
+                            <div class="modules-header-main">
+                                <div class="modules-icon-section">
+                                    <div class="modules-icon-container">
+                                        <div class="icon-background">
+                                            <i class="fa fa-graduation-cap" aria-hidden="true"></i>
+                                            <div class="icon-glow-effect"></div>
+                                        </div>
+                                        <div class="icon-decoration">
+                                            <div class="decoration-ring"></div>
+                                            <div class="decoration-sparkles">
+                                                <span></span>
+                                                <span></span>
+                                                <span></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modules-text-section">
+                                    <h2>Learning Modules</h2>
+                                    
+                                    <div class="modules-stats">
+                                        <div class="stat-item">
+                                            <span class="stat-number">{{course_sections.length}}</span>
+                                            <span class="stat-label">Modules</span>
+                                        </div>
+                                        <div class="stat-divider"></div>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="modules-controls-section">
+                                <div class="view-controls-enhanced">
+                                    <div class="controls-label">
+                                        <span>View Options</span>
+                                    </div>
+                                    <div class="view-toggle-enhanced">
+                                        <button class="toggle-btn-enhanced active" data-view="grid" onclick="changeModulesView('grid')">
+                                            <div class="btn-icon">
+                                                <i class="fa fa-th" aria-hidden="true"></i>
+                                            </div>
+                                            <div class="btn-text">
+                                                <span>Grid</span>
+                                                <small>Card Layout</small>
+                                            </div>
+                                            <div class="btn-indicator"></div>
+                                        </button>
+                                        <button class="toggle-btn-enhanced" data-view="list" onclick="changeModulesView('list')">
+                                            <div class="btn-icon">
+                                                <i class="fa fa-list" aria-hidden="true"></i>
+                                            </div>
+                                            <div class="btn-text">
+                                                <span>List</span>
+                                                <small>Linear View</small>
+                                            </div>
+                                            <div class="btn-indicator"></div>
+                                        </button>
+                                        
+                                    </div>
+                                </div>
+                                
+                                <div class="filter-controls-enhanced">
+                                    <div class="controls-label">
+                                        <span>Filter & Sort</span>
+                                    </div>
+                                    <div class="controls-group">
+                                        <div class="filter-dropdown-enhanced">
+                                            <button class="filter-trigger-enhanced">
+                                                <div class="filter-icon">
+                                                    <i class="fa fa-filter" aria-hidden="true"></i>
+                                                </div>
+                                                <div class="filter-text">
+                                                    <span>Filter</span>
+                                                    <small>All Sections</small>
+                                                </div>
+                                                <div class="filter-arrow">
+                                                    <i class="fa fa-chevron-down" aria-hidden="true"></i>
+                                                </div>
+                                            </button>
+                                            <div class="filter-menu-enhanced">
+                                                <div class="filter-option-enhanced active" data-filter="all">
+                                                    <div class="option-icon">
+                                                        <i class="fa fa-circle" aria-hidden="true"></i>
+                                                    </div>
+                                                    <div class="option-text">
+                                                        <span>All Sections</span>
+                                                        <small>Show everything</small>
+                                                    </div>
+                                                </div>
+                                                <div class="filter-option-enhanced" data-filter="completed">
+                                                    <div class="option-icon">
+                                                        <i class="fa fa-check-circle" aria-hidden="true"></i>
+                                                    </div>
+                                                    <div class="option-text">
+                                                        <span>Completed</span>
+                                                        <small>Finished modules</small>
+                                                    </div>
+                                                </div>
+                                                <div class="filter-option-enhanced" data-filter="in-progress">
+                                                    <div class="option-icon">
+                                                        <i class="fa fa-play-circle" aria-hidden="true"></i>
+                                                    </div>
+                                                    <div class="option-text">
+                                                        <span>In Progress</span>
+                                                        <small>Currently learning</small>
+                                                    </div>
+                                                </div>
+                                                <div class="filter-option-enhanced" data-filter="not-started">
+                                                    <div class="option-icon">
+                                                        <i class="fa fa-clock-o" aria-hidden="true"></i>
+                                                    </div>
+                                                    <div class="option-text">
+                                                        <span>Not Started</span>
+                                                        <small>Ready to begin</small>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <button class="sort-btn-enhanced">
+                                            <div class="sort-icon">
+                                                <i class="fa fa-sort" aria-hidden="true"></i>
+                                            </div>
+                                            <div class="sort-text">
+                                                <span>Sort</span>
+                                                <small>By Progress</small>
+                                            </div>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="sections-grid-nextgen">
+                        {{#course_sections}}
+                        {{#uservisible}}
+                            <div class="nextgen-section-card" data-status="{{#is_completed}}completed{{/is_completed}}{{^is_completed}}{{#has_started}}in-progress{{/has_started}}{{^has_started}}not-started{{/has_started}}{{/is_completed}}" data-section="{{section}}">
+                                <div class="card-3d-container">
+                                    <div class="card-3d-inner">
+                                        <div class="card-background-advanced">
+                                            <div class="background-layers">
+                                                <div class="layer-1"></div>
+                                                <div class="layer-2"></div>
+                                                <div class="layer-3"></div>
+                                    </div>
+                                            <div class="particle-system">
+                                                <div class="particle"></div>
+                                                <div class="particle"></div>
+                                                <div class="particle"></div>
+                                                <div class="particle"></div>
+                                </div>
+                                        </div>
+                                        
+                                        <div class="card-header-advanced">
+                                            <div class="section-indicator">
+                                            
+                                        </div>
+                                            
+                                            <div class="section-status-advanced">
+                                                {{#is_completed}}
+                                                <div class="status-indicator completed">
+                                                    <div class="status-icon">
+                                                        <i class="fa fa-check-circle" aria-hidden="true"></i>
+                                        </div>
+                                                    <div class="status-glow"></div>
+                                                    <span class="status-text">Mastered</span>
+                                    </div>
+                                                {{/is_completed}}
+                                                {{^is_completed}}
+                                                    {{#has_started}}
+                                                    <div class="status-indicator in-progress">
+                                                        <div class="status-icon">
+                                                        
+                                                            <i class="fa fa-play-circle" aria-hidden="true"></i>
+                                        </div>
+                                                        <div class="status-glow"></div>
+                                                        <span class="status-text">Learning</span>
+                                            </div>
+                                                    {{/has_started}}
+                                                    {{^has_started}}
+                                                    
+                                                    {{/has_started}}
+                                                {{/is_completed}}
+                                        </div>
+                                    </div>
+                                        
+                                        <div class="card-visual-section">
+                                            <div class="section-image-container">
+                                                <img src="{{section_image}}" alt="{{name}}" class="section-image-advanced">
+                                                <div class="image-overlay-advanced">
+                                                    <div class="overlay-gradient">
+                                                    
+                                                    </div>
+                                                    <div class="overlay-pattern"></div>
+                                                </div>
+                                                <div class="play-overlay">
+                                                    <div class="play-button-advanced">
+                                                        <div class="play-icon">
+                                                            <i class="fa fa-play" aria-hidden="true"></i>
+                                                        </div>
+                                                        <div class="play-ripple"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            
+                                        </div>
+                                        
+                                        <div class="card-content-advanced">
+                                            <div class="section-info-advanced">
+                                                <h3 class="section-title-advanced">{{name}}</h3>
+                                                <p class="section-description-advanced">{{#summary}}{{summary}}{{/summary}}{{^summary}}Master this section to advance your learning journey.{{/summary}}</p>
+                                            </div>
+                                            
+                                            <div class="section-analytics">
+                                                <div class="analytics-grid">
+                                                    <div class="analytics-item">
+                                                        <div class="analytics-icon">
+                                                            <i class="fa fa-tasks" aria-hidden="true"></i>
+                                                        </div>
+                                                        <div class="analytics-content">
+                                                            <span class="analytics-number">{{total_activities}}</span>
+                                                            <span class="analytics-label">Activities</span>
+                                                        </div>
+                                                    </div>
+                                                    
+                                                    
+                                                    
+                                                   
+                                                    
+                                                    <div class="analytics-item">
+                                                        <div class="analytics-icon">
+                                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                                        </div>
+                                                        <div class="analytics-content">
+                                                            <span class="analytics-number">{{progress}}%</span>
+                                                            <span class="analytics-label">Progress</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="progress-section-advanced">
+                                                <div class="progress-header">
+                                                    <span class="progress-title">Learning Progress</span>
+                                                    <span class="progress-percentage">{{progress}}%</span>
+                                                </div>
+                                                <div class="progress-container-advanced">
+                                                    <div class="progress-track-advanced">
+                                                        <div class="progress-fill-advanced" style="width: {{progress}}%">
+                                                            <div class="progress-shine"></div>
+                                                        </div>
+                                                        <div class="progress-glow-advanced" style="width: {{progress}}%"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="section-actions-advanced">
+                                        {{#is_completed}}
+                                                <a href="{{{url}}}" class="action-button-advanced review">
+                                                    <div class="button-background"></div>
+                                                    <div class="button-content">
+                                                        <i class="fa fa-eye" aria-hidden="true"></i>
+                                                        <span>Review Mastery</span>
+                                                    </div>
+                                                    <div class="button-effects"></div>
+                                                </a>
+                                        {{/is_completed}}
+                                        {{^is_completed}}
+                                            {{#has_started}}
+                                                    <a href="{{{url}}}" class="action-button-advanced continue continue-learning-btn" data-section="{{section}}">
+                                                        <div class="button-background"></div>
+                                                        <div class="button-content">
+                                                            <i class="fa fa-play" aria-hidden="true"></i>
+                                                            <span>Continue Learning</span>
+                                                        </div>
+                                                        <div class="button-effects"></div>
+                                                    </a>
+                                            {{/has_started}}
+                                            {{^has_started}}
+                                                    <a href="{{{url}}}" class="action-button-advanced start begin-journey-btn" data-section="{{section}}">
+                                                        <div class="button-background"></div>
+                                                        <div class="button-content">
+                                                            <i class="fa fa-rocket" aria-hidden="true"></i>
+                                                            <span>Start</span>
+                                                        </div>
+                                                        <div class="button-effects"></div>
+                                                    </a>
+                                            {{/has_started}}
+                                        {{/is_completed}}
+                                    </div>
+                                </div>
+                                        
+                                        
+                                    </div>
+                                </div>
+                        </div>
+                        {{/uservisible}}
+                        {{/course_sections}}
+                    </div>
+                </div>
+            </div>
+
+            </div>
+            {{/professional_course_store}}
+
+            <!-- View Toggle JavaScript -->
+            <script>
+            function changeView(viewType) {
+                // Remove active class from all buttons
+                document.querySelectorAll('.view-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Add active class to clicked button
+                document.querySelector(`[data-view="${viewType}"]`).classList.add('active');
+                
+                // Get course content element
+                const courseContent = document.getElementById('course-content');
+                
+                // Remove existing view classes
+                courseContent.classList.remove('grid-view', 'list-view', 'timeline-view');
+                
+                // Apply new view class
+                courseContent.classList.add(`${viewType}-view`);
+                
+                // Store current view in localStorage for persistence
+                localStorage.setItem('courseView', viewType);
+                
+                console.log(`View changed to: ${viewType}`);
+                
+                // Add visual feedback
+                const button = document.querySelector(`[data-view="${viewType}"]`);
+                button.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    button.style.transform = 'scale(1)';
+                }, 150);
+            }
+            
+            // Learning Modules View Toggle Function
+            function changeModulesView(viewType) {
+                // Remove active class from all module view buttons
+                document.querySelectorAll('.toggle-btn-enhanced').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Add active class to clicked button
+                document.querySelector(`[data-view="${viewType}"].toggle-btn-enhanced`).classList.add('active');
+                
+                // Get sections grid container
+                const sectionsGrid = document.querySelector('.sections-grid-nextgen');
+                
+                if (sectionsGrid) {
+                    // Remove existing view classes
+                    sectionsGrid.classList.remove('grid-view', 'list-view', 'timeline-view');
+                    
+                    // Apply new view class
+                    sectionsGrid.classList.add(`${viewType}-view`);
+                    
+                    // Store current view in localStorage for persistence
+                    localStorage.setItem('modulesView', viewType);
+                    
+                    console.log(`Modules view changed to: ${viewType}`);
+                    
+                    // Add visual feedback
+                    const button = document.querySelector(`[data-view="${viewType}"].toggle-btn-enhanced`);
+                    button.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        button.style.transform = 'scale(1)';
+                    }, 150);
+                }
+            }
+            
+            // Activities View Toggle Function (for Learning Modules section)
+            function changeActivitiesView(viewType) {
+                // Remove active class from all activity view buttons
+                document.querySelectorAll('.view-options .view-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Add active class to clicked button
+                document.querySelector(`[data-view="${viewType}"].view-btn`).classList.add('active');
+                
+                // Get activities table container
+                const activitiesContainer = document.querySelector('.activities-table-container');
+                const table = document.querySelector('.professional-activities-table');
+                const listView = document.querySelector('.activities-list-view');
+                
+                if (activitiesContainer) {
+                    // Remove existing view classes
+                    activitiesContainer.classList.remove('grid-view', 'list-view');
+                    
+                    // Apply new view class
+                    activitiesContainer.classList.add(`${viewType}-view`);
+                    
+                    // Show/hide appropriate view
+                    if (viewType === 'grid') {
+                        if (table) table.style.display = 'table';
+                        if (listView) listView.style.display = 'none';
+                    } else if (viewType === 'list') {
+                        if (table) table.style.display = 'none';
+                        if (listView) listView.style.display = 'block';
+                    }
+                    
+                    // Store current view in localStorage for persistence
+                    localStorage.setItem('activitiesView', viewType);
+                    
+                    console.log(`Activities view changed to: ${viewType}`);
+                    
+                    // Add visual feedback
+                    const button = document.querySelector(`[data-view="${viewType}"].view-btn`);
+                    button.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        button.style.transform = 'scale(1)';
+                    }, 150);
+                }
+            }
+            
+            // Initialize view system
+            document.addEventListener('DOMContentLoaded', function() {
+                console.log('View toggle system initialized');
+                
+                // Check for saved view preference
+                const savedView = localStorage.getItem('courseView');
+                const defaultView = savedView || 'grid';
+                
+                // Initialize with saved or default view
+                changeView(defaultView);
+                
+                // Initialize Learning Modules view system
+                const savedModulesView = localStorage.getItem('modulesView');
+                const defaultModulesView = savedModulesView || 'grid';
+                changeModulesView(defaultModulesView);
+                
+                // Initialize Activities view system
+                const savedActivitiesView = localStorage.getItem('activitiesView');
+                const defaultActivitiesView = savedActivitiesView || 'grid';
+                changeActivitiesView(defaultActivitiesView);
+                
+                // Add click animations to all buttons
+                document.querySelectorAll('.view-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        // Add ripple effect
+                        const ripple = document.createElement('span');
+                        ripple.style.position = 'absolute';
+                        ripple.style.borderRadius = '50%';
+                        ripple.style.background = 'rgba(59, 130, 246, 0.3)';
+                        ripple.style.transform = 'scale(0)';
+                        ripple.style.animation = 'ripple 0.6s linear';
+                        ripple.style.left = '50%';
+                        ripple.style.top = '50%';
+                        ripple.style.width = '20px';
+                        ripple.style.height = '20px';
+                        ripple.style.marginLeft = '-10px';
+                        ripple.style.marginTop = '-10px';
+                        
+                        this.style.position = 'relative';
+                        this.style.overflow = 'hidden';
+                        this.appendChild(ripple);
+                        
+                        setTimeout(() => {
+                            ripple.remove();
+                        }, 600);
+                    });
+                });
+            });
+            
+            // Add CSS for ripple animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes ripple {
+                    to {
+                        transform: scale(4);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+            </script>
+
+            {{#professional_section_store}}
+            <!-- ULTRA PROFESSIONAL SECTION ACTIVITIES STORE -->
+            <div class="professional-section-activities-store">
+                
+                <!-- Section Header with Navigation -->
+                <div class="section-header-navigation">
+                    <div class="container-fluid">
+                        <div class="section-breadcrumb">
+                            <a href="{{{course_url}}}" class="breadcrumb-link">
+                                <i class="fa fa-arrow-left" aria-hidden="true"></i>
+                                <span>Back to Course</span>
+                            </a>
+                            <div class="breadcrumb-separator">
+                                <i class="fa fa-chevron-right" aria-hidden="true"></i>
+                            </div>
+                            <span class="breadcrumb-current">Section {{current_section}}</span>
+                        </div>
+                        
+                        <div class="section-title-header">
+                            <h1 class="section-main-title">{{section_store_data.section.name}}</h1>
+                            <p class="section-description">{{section_store_data.section.summary}}</p>
+                        </div>
+                        
+                        <div class="section-progress-overview">
+                            <div class="progress-stats">
+                                <div class="stat-item">
+                                    <span class="stat-number">{{section_store_data.section.progress}}%</span>
+                                    <span class="stat-label">Complete</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">{{section_store_data.section.completed_activities}}</span>
+                                    <span class="stat-label">Completed</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">{{section_store_data.section.total_activities}}</span>
+                                    <span class="stat-label">Total Activities</span>
+                                </div>
+                            </div>
+                            <div class="section-progress-bar">
+                                <div class="progress-track">
+                                    <div class="progress-fill" style="width: {{section_store_data.section.progress}}%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Progress Sidebar -->
+                <div class="course-progress-sidebar">
+                    <div class="container-fluid">
+                        <div class="progress-widget">
+                            <h3>Course Progress</h3>
+                            <div class="course-progress-circle">
+                                <div class="progress-ring">
+                                    <span class="progress-percentage">{{course_progress.overall_progress}}%</span>
+                                </div>
+                            </div>
+                            <div class="progress-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Sections Completed</span>
+                                    <span class="detail-value">{{course_progress.completed_sections}}/{{course_progress.total_sections}}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Activities Completed</span>
+                                    <span class="detail-value">{{course_progress.completed_activities}}/{{course_progress.total_activities}}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            <!-- Full-Screen Advanced Professional Activities Section -->
+            <div class="fullscreen-activities-section">
+                <div class="activities-layout-container">
+                    
+                    <!-- Professional Course Navigation Sidebar -->
+                    <div class="course-navigation-sidebar">
+                        <div class="sidebar-header">
+                            <div class="sidebar-controls">
+                                <button class="sidebar-back-btn" onclick="goBackToCourse()">
+                                    <i class="fa fa-home" aria-hidden="true"></i>
+                                    <span>Course Home</span>
+                                </button>
+                                <h3 class="sidebar-title">COURSE PATHWAY</h3>
+                                <button class="sidebar-collapse-btn" onclick="collapseSidebar()">
+                                    <i class="fa fa-compress" aria-hidden="true"></i>
+                                    <span>Collapse</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="course-sections-navigation">
+                            {{#course_sections}}
+                            <div class="section-navigation-item {{#is_current}}current{{/is_current}}">
+                                <div class="section-header" onclick="toggleSection({{section}})">
+                                    <div class="section-indicator">
+                                        <div class="section-number">{{section}}</div>
+                                        <div class="section-status">
+                                            {{#is_completed}}
+                                            <i class="fa fa-check-circle completed" aria-hidden="true"></i>
+                                            {{/is_completed}}
+                                            {{^is_completed}}
+                                                {{#has_started}}
+                                                <i class="fa fa-play-circle in-progress" aria-hidden="true"></i>
+                                                {{/has_started}}
+                                                {{^has_started}}
+                                                <i class="fa fa-circle-o not-started" aria-hidden="true"></i>
+                                                {{/has_started}}
+                                            {{/is_completed}}
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="section-info">
+                                        <a href="{{{url}}}" class="section-link">
+                                            <span class="section-name">{{name}}</span>
+                                            <div class="section-meta">
+                                                <span class="section-progress">{{progress}}% Complete</span>
+                                                <span class="section-activities-count">{{completed_activities}}/{{total_activities}} Activities</span>
+                                            </div>
+                                        </a>
+                                        <button class="section-expand-btn" onclick="toggleSection({{section}})">
+                                            <i class="fa fa-chevron-down" aria-hidden="true"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="section-activities-list" id="section-{{section}}-activities">
+                                    {{#activities}}
+                                    <div class="activity-navigation-item {{#is_completed}}completed{{/is_completed}}{{^is_completed}}{{#has_started}}in-progress{{/has_started}}{{^has_started}}not-started{{/has_started}}{{/is_completed}}">
+                                        <div class="activity-status-indicator">
+                                            {{#is_completed}}
+                                            <i class="fa fa-check-circle" aria-hidden="true"></i>
+                                            {{/is_completed}}
+                                            {{^is_completed}}
+                                                {{#has_started}}
+                                                <i class="fa fa-play-circle" aria-hidden="true"></i>
+                                                {{/has_started}}
+                                                {{^has_started}}
+                                                <i class="fa fa-circle-o" aria-hidden="true"></i>
+                                                {{/has_started}}
+                                            {{/is_completed}}
+                                        </div>
+                                        
+                                        <a href="{{{url}}}" class="activity-link">
+                                            <div class="activity-icon">
+                                                {{#modname}}
+                                                    {{#modname_quiz}}
+                                                    <i class="fa fa-question-circle" aria-hidden="true"></i>
+                                                    {{/modname_quiz}}
+                                                    {{#modname_assignment}}
+                                                    <i class="fa fa-pencil" aria-hidden="true"></i>
+                                                    {{/modname_assignment}}
+                                                    {{#modname_resource}}
+                                                    <i class="fa fa-book" aria-hidden="true"></i>
+                                                    {{/modname_resource}}
+                                                    {{#modname_forum}}
+                                                    <i class="fa fa-comments" aria-hidden="true"></i>
+                                                    {{/modname_forum}}
+                                                    {{^modname_quiz}}{{^modname_assignment}}{{^modname_resource}}{{^modname_forum}}
+                                                    <i class="fa fa-file-text" aria-hidden="true"></i>
+                                                    {{/modname_forum}}{{/modname_resource}}{{/modname_assignment}}{{/modname_quiz}}
+                                                {{/modname}}
+                                            </div>
+                                            <div class="activity-details">
+                                                <span class="activity-name">{{name}}</span>
+                                                <span class="activity-duration">{{estimated_time}}</span>
+                                            </div>
+                                        </a>
+                                        
+                                        <div class="activity-connector-line"></div>
+                                    </div>
+                                    {{/activities}}
+                                </div>
+                            </div>
+                            {{/course_sections}}
+                        </div>
+                    </div>
+                    
+                    <!-- Full-Screen Activities Main Content -->
+                    <div class="activities-main-content">
+                        <div class="activities-content-header">
+                            <div class="breadcrumb-navigation">
+                                <a href="{{{course_url}}}" class="breadcrumb-item">
+                                    <i class="fa fa-home" aria-hidden="true"></i>
+                                    <span>Course Home</span>
+                                </a>
+                                <i class="fa fa-chevron-right" aria-hidden="true"></i>
+                                <span class="breadcrumb-current">{{section_store_data.section.name}}</span>
+                                
+                                <button class="close-fullscreen-btn" onclick="exitFullscreen()" title="Exit Full Screen">
+                                    <i class="fa fa-times" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="activities-title-section">
+                                <h1 class="activities-main-title">{{section_store_data.section.name}}</h1>
+                                <p class="activities-subtitle">Complete these activities to master this section</p>
+                                
+                                <div class="section-progress-overview">
+                                    <div class="progress-stats">
+                                        <div class="stat-item">
+                                            <span class="stat-number">{{section_store_data.section.progress}}%</span>
+                                            <span class="stat-label">Complete</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-number">{{section_store_data.section.completed_activities}}</span>
+                                            <span class="stat-label">Completed</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-number">{{section_store_data.section.total_activities}}</span>
+                                            <span class="stat-label">Total Activities</span>
+                                        </div>
+                                    </div>
+                                    <div class="section-progress-bar">
+                                        <div class="progress-track">
+                                            <div class="progress-fill" style="width: {{section_store_data.section.progress}}%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            
+                        </div>
+                        
+                        <div class="activities-table-section">
+                            <div class="table-header">
+                                <h2>Learning Modules</h2>
+                                
+                                
+                                <div class="table-controls">
+                                    <div class="view-options">
+                                        <button class="view-btn active" data-view="grid" onclick="changeActivitiesView('grid')">
+                                            <i class="fa fa-th" aria-hidden="true"></i>
+                                            <span>Grid</span>
+                                        </button>
+                                        <button class="view-btn" data-view="list" onclick="changeActivitiesView('list')">
+                                            <i class="fa fa-list" aria-hidden="true"></i>
+                                            <span>List</span>
+                                        </button>
+                                        
+                                    </div>
+                                    
+                                    <div class="filter-controls">
+                                        <div class="filter-dropdown">
+                                            <button class="filter-btn">
+                                                <i class="fa fa-filter" aria-hidden="true"></i>
+                                                <span>Filter</span>
+                                                <i class="fa fa-chevron-down" aria-hidden="true"></i>
+                                            </button>
+                                            <div class="filter-menu">
+                                                <div class="filter-option active" data-filter="all">All Sections</div>
+                                                <div class="filter-option" data-filter="completed">Completed</div>
+                                                <div class="filter-option" data-filter="in-progress">In Progress</div>
+                                                <div class="filter-option" data-filter="not-started">Not Started</div>
+                                            </div>
+                                        </div>
+                                        
+                                        <button class="sort-btn">
+                                            <i class="fa fa-sort" aria-hidden="true"></i>
+                                            <span>Sort</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="activities-table-container">
+                                <table class="professional-activities-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="col-question">ACTIVITY</th>
+                                            <th class="col-difficulty">DIFFICULTY</th>
+                                            <th class="col-progress">PROGRESS</th>
+                                            <th class="col-score">SCORE</th>
+                                            <th class="col-status">STATUS</th>
+                                            <th class="col-action">ACTION</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {{#section_store_data.activities}}
+                                        <tr class="activity-row {{#is_completed}}completed{{/is_completed}}{{^is_completed}}{{#has_started}}in-progress{{/has_started}}{{^has_started}}not-started{{/has_started}}{{/is_completed}}">
+                                            <td class="activity-cell">
+                                                <div class="activity-info">
+                                                    <div class="activity-icon">
+                                                        {{#modname}}
+                                                            {{#modname_quiz}}
+                                                            <i class="fa fa-question-circle" aria-hidden="true"></i>
+                                                            {{/modname_quiz}}
+                                                            {{#modname_assignment}}
+                                                            <i class="fa fa-pencil" aria-hidden="true"></i>
+                                                            {{/modname_assignment}}
+                                                            {{#modname_resource}}
+                                                            <i class="fa fa-book" aria-hidden="true"></i>
+                                                            {{/modname_resource}}
+                                                            {{#modname_forum}}
+                                                            <i class="fa fa-comments" aria-hidden="true"></i>
+                                                            {{/modname_forum}}
+                                                            {{^modname_quiz}}{{^modname_assignment}}{{^modname_resource}}{{^modname_forum}}
+                                                            <i class="fa fa-file-text" aria-hidden="true"></i>
+                                                            {{/modname_forum}}{{/modname_resource}}{{/modname_assignment}}{{/modname_quiz}}
+                                                        {{/modname}}
+                                                    </div>
+                                                    <div class="activity-details">
+                                                        <span class="activity-title">{{name}}</span>
+                                                        <span class="activity-type">{{modname}}</span>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="difficulty-cell">
+                                                <span class="difficulty-badge {{difficulty_level}}">{{difficulty_level}}</span>
+                                            </td>
+                                            <td class="progress-cell">
+                                                <div class="progress-info">
+                                                    <div class="progress-bar-container">
+                                                        <div class="progress-bar">
+                                                            <div class="progress-fill" style="width: {{completion_percentage}}%"></div>
+                                                        </div>
+                                                        <span class="progress-text">{{completion_percentage}}%</span>
+                                                    </div>
+                                                    <span class="progress-subtitle">Latest Attempt: {{completion_percentage}}%</span>
+                                                </div>
+                                            </td>
+                                            <td class="score-cell">
+                                                <div class="score-info">
+                                                    <div class="score-bar-container">
+                                                        <div class="score-bar">
+                                                            <div class="score-fill" style="width: {{completion_percentage}}%"></div>
+                                                        </div>
+                                                        <span class="score-text">{{points}}/{{points}}</span>
+                                                    </div>
+                                                    <span class="score-subtitle">Latest Score: {{points}}/{{points}}</span>
+                                                </div>
+                                            </td>
+                                            <td class="status-cell">
+                                                <div class="status-indicator">
+                                        {{#is_completed}}
+                                                    <div class="status-dot completed"></div>
+                                                    <span class="status-text">COMPLETED</span>
+                                        {{/is_completed}}
+                                        {{^is_completed}}
+                                            {{#has_started}}
+                                                        <div class="status-dot in-progress"></div>
+                                                        <span class="status-text">IN PROGRESS</span>
+                                            {{/has_started}}
+                                            {{^has_started}}
+                                                        <div class="status-dot not-started"></div>
+                                                        <span class="status-text">NOT STARTED</span>
+                                            {{/has_started}}
+                                        {{/is_completed}}
+                                    </div>
+                                            </td>
+                                            <td class="action-cell">
+                                                <a href="{{{url}}}" class="action-button">
+                                                    <i class="fa fa-arrow-right" aria-hidden="true"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        {{/section_store_data.activities}}
+                                    </tbody>
+                                </table>
+                                
+                                <!-- List View Structure -->
+                                <div class="activities-list-view" style="display: none;">
+                                    {{#section_store_data.activities}}
+                                    <div class="activity-card">
+                                        <div class="activity-header">
+                                            <div class="activity-icon">
+                                                {{#modname}}
+                                                    {{#modname_quiz}}
+                                                    <i class="fa fa-question-circle" aria-hidden="true"></i>
+                                                    {{/modname_quiz}}
+                                                    {{#modname_assignment}}
+                                                    <i class="fa fa-pencil" aria-hidden="true"></i>
+                                                    {{/modname_assignment}}
+                                                    {{#modname_resource}}
+                                                    <i class="fa fa-book" aria-hidden="true"></i>
+                                                    {{/modname_resource}}
+                                                    {{#modname_forum}}
+                                                    <i class="fa fa-comments" aria-hidden="true"></i>
+                                                    {{/modname_forum}}
+                                                    {{^modname_quiz}}{{^modname_assignment}}{{^modname_resource}}{{^modname_forum}}
+                                                    <i class="fa fa-file-text" aria-hidden="true"></i>
+                                                    {{/modname_forum}}{{/modname_resource}}{{/modname_assignment}}{{/modname_quiz}}
+                                                {{/modname}}
+                                            </div>
+                                            <div class="activity-info">
+                                                <div class="activity-title">{{name}}</div>
+                                                <div class="activity-type">{{modname}}</div>
+                                            </div>
+                                            <div class="activity-status">
+                                                <span class="status-badge {{#is_completed}}completed{{/is_completed}}{{^is_completed}}{{#has_started}}in-progress{{/has_started}}{{^has_started}}not-started{{/has_started}}{{/is_completed}}">
+                                                    {{#is_completed}}Completed{{/is_completed}}{{^is_completed}}{{#has_started}}In Progress{{/has_started}}{{^has_started}}Not Started{{/has_started}}{{/is_completed}}
+                                                </span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="activity-details">
+                                            <div class="detail-item">
+                                                <div class="detail-label">Difficulty</div>
+                                                <div class="detail-value">{{difficulty_level}}</div>
+                                            </div>
+                                            <div class="detail-item">
+                                                <div class="detail-label">Progress</div>
+                                                <div class="detail-value">{{completion_percentage}}%</div>
+                                            </div>
+                                            <div class="detail-item">
+                                                <div class="detail-label">Score</div>
+                                                <div class="detail-value">{{score_display}}</div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="activity-actions">
+                                            <a href="{{{url}}}" class="action-btn">
+                                                <i class="fa fa-arrow-right" aria-hidden="true"></i>
+                                                Open Activity
+                                            </a>
+                                        </div>
+                                    </div>
+                                    {{/section_store_data.activities}}
+                                </div>
+                                </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+                <!-- Achievements Section -->
+                <div class="section-achievements">
+                    <div class="container-fluid">
+                        <div class="achievements-header">
+                            <h2>Your Achievements</h2>
+                            <p>Track your progress and earn badges</p>
+                        </div>
+                        
+                        <div class="achievements-grid">
+                            {{#achievements}}
+                            <div class="achievement-card {{#earned}}earned{{/earned}}">
+                                <div class="achievement-icon">
+                                    <i class="{{icon}}" aria-hidden="true"></i>
+                                </div>
+                                <div class="achievement-info">
+                                    <h4>{{name}}</h4>
+                                    <p>{{description}}</p>
+                                </div>
+                                <div class="achievement-status">
+                                    {{#earned}}
+                                    <i class="fa fa-check-circle" aria-hidden="true"></i>
+                                    {{/earned}}
+                                    {{^earned}}
+                                    <i class="fa fa-lock" aria-hidden="true"></i>
+                                    {{/earned}}
+                                </div>
+                            </div>
+                            {{/achievements}}
+                        </div>
+                    </div>
+                </div>
+
+        </div>
+        {{/professional_section_store}}
+
+        <!-- JavaScript for Course Overview Page -->
+        <script>
+        // Course Overview Page Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Initializing Course Overview Page...');
+            
+            // Handle Begin Journey buttons
+            document.querySelectorAll('.begin-journey-btn, .continue-learning-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const sectionNum = this.getAttribute('data-section');
+                    const originalUrl = this.getAttribute('href');
+                    
+                    console.log('Journey button clicked for section:', sectionNum);
+                    
+                    // Add loading state
+                    this.classList.add('loading');
+                    this.querySelector('.button-content span').textContent = 'Loading...';
+                    
+                    // Create a small delay for better UX
+                    setTimeout(() => {
+                        // Navigate to the section
+                        window.location.href = originalUrl;
+                    }, 500);
+                });
+            });
+            
+            // Handle view toggle buttons
+            document.querySelectorAll('.toggle-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const view = this.getAttribute('data-view');
+                    const sectionsGrid = document.querySelector('.sections-grid-nextgen');
+                    
+                    if (sectionsGrid) {
+                        sectionsGrid.className = `sections-grid-nextgen ${view}-view`;
+                    }
+                    
+                    console.log('View changed to:', view);
+                });
+            });
+            
+            // Handle filter dropdown
+            const filterTrigger = document.querySelector('.filter-trigger');
+            const filterMenu = document.querySelector('.filter-menu');
+            
+            if (filterTrigger && filterMenu) {
+                filterTrigger.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    filterMenu.classList.toggle('active');
+                });
+                
+                // Handle filter options
+                document.querySelectorAll('.filter-option').forEach(option => {
+                    option.addEventListener('click', function() {
+                        // Remove active class from all options
+                        document.querySelectorAll('.filter-option').forEach(o => o.classList.remove('active'));
+                        
+                        // Add active class to clicked option
+                        this.classList.add('active');
+                        
+                        const filter = this.getAttribute('data-filter');
+                        filterSectionCards(filter);
+                        
+                        // Close menu
+                        filterMenu.classList.remove('active');
+                    });
+                });
+                
+                // Close menu when clicking outside
+                document.addEventListener('click', function(e) {
+                    if (!filterTrigger.contains(e.target) && !filterMenu.contains(e.target)) {
+                        filterMenu.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Handle section card interactions
+            document.querySelectorAll('.nextgen-section-card').forEach(card => {
+                // Add hover effects
+                card.addEventListener('mouseenter', function() {
+                    this.classList.add('hovered');
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.classList.remove('hovered');
+                });
+                
+                // Handle card click (alternative to button)
+                card.addEventListener('click', function(e) {
+                    // Don't trigger if clicking on a button
+                    if (!e.target.closest('.action-button-advanced')) {
+                        const sectionUrl = this.querySelector('.action-button-advanced').href;
+                        window.location.href = sectionUrl;
+                    }
+                });
+            });
+            
+            // Function to filter section cards
+            function filterSectionCards(filter) {
+                const cards = document.querySelectorAll('.nextgen-section-card');
+                
+                cards.forEach(card => {
+                    const status = card.getAttribute('data-status');
+                    
+                    if (filter === 'all' || status === filter) {
+                        card.style.display = 'block';
+                        card.classList.add('filtered-in');
+                        card.classList.remove('filtered-out');
+                    } else {
+                        card.style.display = 'none';
+                        card.classList.add('filtered-out');
+                        card.classList.remove('filtered-in');
+                    }
+                });
+                
+                console.log('Filtered sections by:', filter);
+            }
+            
+            // Add smooth animations for filtered cards
+            const style = document.createElement('style');
+            style.textContent = `
+                .nextgen-section-card {
+                    transition: all 0.3s ease;
+                }
+                
+                .nextgen-section-card.filtered-out {
+                    opacity: 0;
+                    transform: scale(0.8);
+                }
+                
+                .nextgen-section-card.filtered-in {
+                    opacity: 1;
+                    transform: scale(1);
+                }
+                
+                .action-button-advanced.loading .button-content span {
+                    animation: pulse 1s ease-in-out infinite;
+                }
+                
+                @keyframes pulse {
+                    0%, 100% { opacity: 1; }
+                    50% { opacity: 0.6; }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            console.log('Course Overview Page initialized successfully!');
+        });
+        </script>
+
+        <!-- JavaScript for Full-Screen Activities Section -->
+        <script>
+        // Global variables for sidebar state
+        let sidebarCollapsed = false;
+        let sidebarExpanded = false;
+        
+        function toggleSidebar() {
+            const sidebar = document.querySelector('.course-navigation-sidebar');
+            const mainContent = document.querySelector('.activities-main-content');
+            const toggleBtn = document.querySelector('.sidebar-toggle i');
+            
+            sidebarCollapsed = !sidebarCollapsed;
+            
+            if (sidebarCollapsed) {
+                sidebar.classList.add('collapsed');
+                mainContent.classList.add('expanded');
+                toggleBtn.classList.remove('fa-arrow-left');
+                toggleBtn.classList.add('fa-arrow-right');
+            } else {
+                sidebar.classList.remove('collapsed');
+                mainContent.classList.remove('expanded');
+                toggleBtn.classList.remove('fa-arrow-right');
+                toggleBtn.classList.add('fa-arrow-left');
+            }
+        }
+        
+        function expandSidebar() {
+            const sidebar = document.querySelector('.course-navigation-sidebar');
+            const expandBtn = document.querySelector('.sidebar-expand i');
+            
+            sidebarExpanded = !sidebarExpanded;
+            
+            if (sidebarExpanded) {
+                sidebar.classList.add('expanded');
+                expandBtn.classList.add('rotated');
+            } else {
+                sidebar.classList.remove('expanded');
+                expandBtn.classList.remove('rotated');
+            }
+        }
+        
+        // Go back to course home function
+        function goBackToCourse() {
+            // Navigate back to the main course page
+            window.location.href = '{{{course_url}}}';
+        }
+        
+        // Collapse sidebar function
+        function collapseSidebar() {
+            const sidebar = document.querySelector('.course-navigation-sidebar');
+            const mainContent = document.querySelector('.activities-main-content');
+            
+            // Collapse the sidebar
+            sidebar.classList.add('collapsed');
+            mainContent.classList.add('expanded');
+            
+            // Update global state
+            sidebarCollapsed = true;
+            
+            console.log('Sidebar collapsed');
+        }
+        
+        function toggleSection(sectionNum) {
+            const activitiesList = document.getElementById(`section-${sectionNum}-activities`);
+            const expandBtn = document.querySelector(`button[onclick="toggleSection(${sectionNum})"] i`);
+            const sectionItem = document.querySelector(`#section-${sectionNum}-activities`).closest('.section-navigation-item');
+            
+            if (activitiesList && expandBtn) {
+                const isExpanded = activitiesList.classList.contains('expanded');
+                
+                if (isExpanded) {
+                    activitiesList.classList.remove('expanded');
+                    expandBtn.classList.remove('rotated');
+                    sectionItem.classList.remove('section-expanded');
+                } else {
+                    activitiesList.classList.add('expanded');
+                    expandBtn.classList.add('rotated');
+                    sectionItem.classList.add('section-expanded');
+                }
+            }
+        }
+        
+        // Close sidebar when clicking outside
+        function closeSidebar() {
+            const sidebar = document.querySelector('.course-navigation-sidebar');
+            if (sidebar && sidebar.classList.contains('expanded')) {
+                expandSidebar();
+            }
+        }
+        
+        // Exit fullscreen mode
+        function exitFullscreen() {
+            const fullscreenSection = document.querySelector('.fullscreen-activities-section');
+            if (fullscreenSection) {
+                fullscreenSection.style.display = 'none';
+                // Or redirect to course home
+                window.location.href = document.querySelector('.breadcrumb-item').href;
+            }
+        }
+        
+        // Auto-expand current section activities and initialize everything
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Initializing Full-Screen Activities Section...');
+            
+            // Auto-expand current section activities
+            const currentSection = document.querySelector('.section-navigation-item.current');
+            if (currentSection) {
+                const activitiesList = currentSection.querySelector('.section-activities-list');
+                const expandBtn = currentSection.querySelector('.section-expand-btn i');
+                
+                if (activitiesList && expandBtn) {
+                    activitiesList.classList.add('expanded');
+                    expandBtn.classList.add('rotated');
+                    currentSection.classList.add('section-expanded');
+                    console.log('Auto-expanded current section activities');
+                }
+            }
+            
+            // Add click handlers for activity links
+            document.querySelectorAll('.activity-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    console.log('Activity link clicked:', this.href);
+                    
+                    // Add loading state
+                    this.classList.add('loading');
+                    
+                    // Add ripple effect
+                    const ripple = document.createElement('span');
+                    ripple.classList.add('ripple-effect');
+                    this.appendChild(ripple);
+                    
+                    // Remove ripple after animation
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                    
+                    // Remove loading state after navigation
+                    setTimeout(() => {
+                        this.classList.remove('loading');
+                    }, 2000);
+                });
+            });
+            
+            // Add hover effects for navigation items
+            document.querySelectorAll('.activity-navigation-item').forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.classList.add('hovered');
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.classList.remove('hovered');
+                });
+            });
+            
+            // Add click handlers for section headers (alternative to button)
+            document.querySelectorAll('.section-header').forEach(header => {
+                header.addEventListener('click', function(e) {
+                    // Don't trigger if clicking on the expand button
+                    if (!e.target.closest('.section-expand-btn')) {
+                        const sectionItem = this.closest('.section-navigation-item');
+                        const sectionNum = sectionItem.querySelector('.section-number').textContent;
+                        toggleSection(parseInt(sectionNum));
+                    }
+                });
+            });
+            
+            // Add keyboard support
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeSidebar();
+                }
+            });
+            
+            // Add click outside to close expanded sidebar
+            document.addEventListener('click', function(e) {
+                if (sidebarExpanded && !e.target.closest('.course-navigation-sidebar')) {
+                    expandSidebar();
+                }
+            });
+            
+            console.log('Full-Screen Activities Section initialized successfully!');
+        });
+        </script>
+
+        <!-- Original RemUI Course Content (hidden when professional store is shown) -->
+            <div class="original-course-content" {{#professional_course_store}}style="display: none;"{{/professional_course_store}}>
+                {{{ output.main_content }}}
+            </div>
+
+            {{#custom_section_view}}
+            <!-- Custom Section Activities View -->
+            <div class="section-activities-view">
+                <div class="container-fluid">
+                    <!-- Back to Course Button -->
+                    <div class="mb-4">
+                        <a href="{{{course_url}}}" class="btn btn-outline-primary">
+                            <i class="fa fa-arrow-left" aria-hidden="true"></i> Back to Course
+                        </a>
+                    </div>
+                    
+                    <!-- Section Header -->
+                    <div class="section-header mb-4">
+                        <h1 class="section-title">{{section_activities.section_name}}</h1>
+                        {{#section_activities.section_summary}}
+                        <p class="section-description">{{{section_activities.section_summary}}}</p>
+                        {{/section_activities.section_summary}}
+                    </div>
+                    
+                    <!-- Activities List -->
+                    <div class="activities-list">
+                        {{#section_activities.activities}}
+                        <div class="activity-item">
+                            <div class="activity-progress-indicator">
+                                {{#is_completed}}
+                                <div class="progress-star completed">
+                                    <i class="fa fa-star" aria-hidden="true"></i>
+                                </div>
+                                {{/is_completed}}
+                                {{^is_completed}}
+                                    {{#has_started}}
+                                    <div class="progress-star in-progress">
+                                        <i class="fa fa-play-circle" aria-hidden="true"></i>
+                                    </div>
+                                    {{/has_started}}
+                                    {{^has_started}}
+                                    <div class="progress-star pending">
+                                        <i class="fa fa-clock" aria-hidden="true"></i>
+                                    </div>
+                                    {{/has_started}}
+                                {{/is_completed}}
+                            </div>
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="activity-image">
+                                        <img src="{{{activity_image}}}" alt="{{name}}" class="activity-image-img">
+                                    </div>
+                                    <div class="activity-content">
+                                        <div class="activity-meta">
+                                            <div class="meta-item">
+                                                <i class="fa fa-calendar icon" aria-hidden="true"></i>
+                                                <span>{{start_date}}</span>
+                                            </div>
+                                            <div class="meta-item">
+                                                <i class="fa fa-clock icon" aria-hidden="true"></i>
+                                                <span>{{end_date}}</span>
+                                            </div>
+                                            <div class="meta-item">
+                                                <i class="fa fa-tag icon" aria-hidden="true"></i>
+                                                <span>{{modname}}</span>
+                                            </div>
+                                        </div>
+                                        <h5 class="activity-title">{{name}}</h5>
+                                        <div class="activity-description">{{{description}}}</div>
+                                    </div>
+                                    <div class="activity-actions">
+                                        <div class="activity-icon-right">
+                                            <img src="{{{icon}}}" alt="{{modname}}" class="activity-icon-small">
+                                        </div>
+                                        {{#is_completed}}
+                                        <span class="badge bg-success">Completed</span>
+                                        {{/is_completed}}
+                                        {{^is_completed}}
+                                            {{#has_started}}
+                                            <a href="{{{url}}}" class="btn btn-continue">
+                                                Continue <i class="fa fa-arrow-right" aria-hidden="true"></i>
+                                            </a>
+                                            {{/has_started}}
+                                            {{^has_started}}
+                                            <a href="{{{url}}}" class="btn btn-start">
+                                                Start <i class="fa fa-arrow-right" aria-hidden="true"></i>
+                                            </a>
+                                            {{/has_started}}
+                                        {{/is_completed}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {{/section_activities.activities}}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Original RemUI Course Content (hidden when custom section view is shown) -->
+            <div class="original-course-content" style="display: none;">
+                {{{ output.main_content }}}
+            </div>
+            {{/custom_section_view}}
+
+            {{^professional_course_store}}
+            {{^professional_section_store}}
+            {{^custom_section_view}}
+            <!-- Original RemUI Course Content -->
+            {{{ output.main_content }}}
+            {{/custom_section_view}}
+            {{/professional_section_store}}
+            {{/professional_course_store}}
+
+
+            {{{ output.activity_navigation }}}
+            {{{ output.course_content_footer }}}
+
+        </section>
+    </div>
+</div>
+
+{{> theme_remui/common_end}}
+
+{{#js}}
+document.addEventListener('DOMContentLoaded', function() {
+    // Animate progress bars on load
+    document.querySelectorAll('.progress-bar').forEach(bar => {
+        const width = bar.style.width;
+        bar.style.width = '0%';
+        setTimeout(() => {
+            bar.style.width = width;
+        }, 100);
+    });
+
+    // Add hover effects to course section cards
+    const cards = document.querySelectorAll('.course-section-card');
+    cards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.querySelector('.card-image-wrapper img').style.transform = 'scale(1.05)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.querySelector('.card-image-wrapper img').style.transform = 'scale(1)';
+        });
+    });
+});
+{{/js}}
+

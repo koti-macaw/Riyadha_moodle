@@ -1,0 +1,272 @@
+{{! Global Sidebar Navigation Template for RemUI Kids Theme }}
+{{! Appears on all pages }}
+
+{{#global_sidebar}}
+{{{global_sidebar}}}
+{{/global_sidebar}}
+
+{{! Add Font Awesome for icons }}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+{{! Add global sidebar styles }}
+<style>
+/* Global Sidebar Navigation Styles */
+.global-sidebar-navigation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px;
+    height: 100vh;
+    background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+    border-right: 3px solid #FF6B35;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    overflow-y: auto;
+    transition: all 0.3s ease;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    animation: slideInLeft 0.5s ease-out;
+}
+
+.sidebar-header {
+    padding: 20px;
+    border-bottom: 1px solid #e9ecef;
+    background: linear-gradient(135deg, #FF6B35, #FF8C42);
+    color: white;
+    text-align: center;
+}
+
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.logo-icon i {
+    font-size: 20px;
+    color: #FF6B35;
+}
+
+.logo-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0;
+    color: white;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-user {
+    padding: 20px;
+    border-bottom: 1px solid #e9ecef;
+    background: #f8f9fa;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-avatar .avatar-image {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 3px solid #FF6B35;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.user-name {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 4px 0;
+    color: #2c3e50;
+}
+
+.user-role {
+    font-size: 12px;
+    color: #6c757d;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.sidebar-navigation {
+    padding: 20px 0;
+}
+
+.nav-section {
+    margin-bottom: 30px;
+}
+
+.nav-section-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: #6c757d;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0 0 15px 0;
+    padding: 0 20px;
+}
+
+.nav-items {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-item {
+    margin: 0;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    color: #495057;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+    border-left: 3px solid transparent;
+}
+
+.nav-link:hover {
+    background: linear-gradient(90deg, #FF6B35, #FF8C42);
+    color: white;
+    transform: translateX(5px);
+    box-shadow: 0 2px 8px rgba(255, 107, 53, 0.3);
+}
+
+.nav-link.active {
+    background: linear-gradient(90deg, #4ECDC4, #45B7D1);
+    color: white;
+    border-left-color: #2c3e50;
+    box-shadow: 0 2px 8px rgba(78, 205, 196, 0.3);
+}
+
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3);
+}
+
+.nav-icon {
+    font-size: 16px;
+    width: 20px;
+    margin-right: 15px;
+    color: #6c757d;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover .nav-icon,
+.nav-link.active .nav-icon {
+    color: white;
+}
+
+.nav-text {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 500;
+    color: #495057;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover .nav-text,
+.nav-link.active .nav-text {
+    color: white;
+}
+
+.nav-badge {
+    background: #FF6B35;
+    color: white;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-weight: 600;
+    margin-left: 8px;
+}
+
+/* Main content adjustment */
+body.global-sidebar-active {
+    .main-content,
+    .main-content-wrapper,
+    .page-content,
+    .content-area,
+    #page-content,
+    #region-main-box,
+    #region-main,
+    .container-fluid,
+    .container {
+        margin-left: 280px !important;
+        transition: margin-left 0.3s ease;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .global-sidebar-navigation {
+        transform: translateX(-100%);
+    }
+    
+    .global-sidebar-navigation.sidebar-open {
+        transform: translateX(0);
+    }
+    
+    body.global-sidebar-active {
+        .main-content,
+        .main-content-wrapper,
+        .page-content,
+        .content-area,
+        #page-content,
+        #region-main-box,
+        #region-main,
+        .container-fluid,
+        .container {
+            margin-left: 0 !important;
+        }
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Scrollbar Styling */
+.global-sidebar-navigation::-webkit-scrollbar {
+    width: 6px;
+}
+
+.global-sidebar-navigation::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.global-sidebar-navigation::-webkit-scrollbar-thumb {
+    background: #FF6B35;
+    border-radius: 3px;
+}
+
+.global-sidebar-navigation::-webkit-scrollbar-thumb:hover {
+    background: #e55a2b;
+}
+</style>

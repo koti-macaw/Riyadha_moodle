@@ -1,0 +1,99 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+    Edwiser RemUI Kids - Custom Drawers Template with Global Sidebar
+    @package theme_remui_kids
+    @copyright 2025 Kodeit
+    @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+}}
+
+{{> theme_remui/common_start}}
+
+{{! Global Sidebar }}
+{{#global_sidebar}}
+{{{global_sidebar}}}
+{{/global_sidebar}}
+
+{{! Main Content with Global Sidebar Adjustment }}
+<div id="page-wrapper" class="d-print-block">
+    {{{ output.standard_top_of_body_html }}}
+
+    {{> theme_remui/navbar }}
+
+    <div id="page" class="container-fluid drawers-page">
+        <div id="page-content" class="row pb-3 d-print-block">
+            <div id="region-main-box" class="col-12">
+                {{#hasregionmainsettingsmenu}}
+                <div id="region-main-settings-menu" class="d-print-none {{#hasblocks}}has-blocks{{/hasblocks}}">
+                    <div> {{{ regionmainsettingsmenu }}} </div>
+                </div>
+                {{/hasregionmainsettingsmenu}}
+                <section id="region-main" aria-label="{{#str}}content{{/str}}">
+                    {{#hasregionmainsettingsmenu}}
+                        <div class="region_main_settings_menu_proxy"></div>
+                    {{/hasregionmainsettingsmenu}}
+                    {{{ output.course_content_header }}}
+                    {{#headercontent}}
+                        {{> core/activity_header }}
+                    {{/headercontent}}
+                    {{#overflow}}
+                        <div class="container-fluid tertiary-navigation">
+                            <div class="navitem">
+                                {{> core/url_select}}
+                            </div>
+                        </div>
+                    {{/overflow}}
+                    {{{ output.main_content }}}
+                    {{{ output.activity_navigation }}}
+                    {{{ output.course_content_footer }}}
+                </section>
+            </div>
+        </div>
+    </div>
+    {{{ output.standard_end_of_body_html }}}
+</div>
+
+{{> theme_remui/common_end}}
+
+{{! Global Sidebar Styles }}
+<style>
+/* Adjust main content when global sidebar is present */
+body.global-sidebar-active #page-wrapper,
+body.global-sidebar-active #page,
+body.global-sidebar-active #page-content,
+body.global-sidebar-active #region-main-box,
+body.global-sidebar-active #region-main {
+    margin-left: 250px !important;
+    width: calc(100% - 250px) !important;
+    max-width: none !important;
+    position: relative !important;
+    z-index: 1 !important;
+    transition: margin-left 0.3s ease, width 0.3s ease;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    body.global-sidebar-active #page-wrapper,
+    body.global-sidebar-active #page,
+    body.global-sidebar-active #page-content,
+    body.global-sidebar-active #region-main-box,
+    body.global-sidebar-active #region-main {
+        margin-left: 0 !important;
+        width: 100% !important;
+        max-width: none !important;
+    }
+}
+</style>
