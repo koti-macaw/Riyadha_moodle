@@ -1,0 +1,181 @@
+{{!
+    @template theme_remui_kids/admin_forced
+    Admin layout with forced navigation display
+}}
+
+{{> theme_remui/common_start}}
+
+<div id="page-content" class="pb-4 d-print-block admin-layout-wrapper">
+    <div id="region-main-box">
+        {{#hasregionmainsettingsmenu}}
+        <div id="region-main-settings-menu" class="d-print-none">
+            <div> {{{ regionmainsettingsmenu }}} </div>
+        </div>
+        {{/hasregionmainsettingsmenu}}
+        
+        <div class="row">
+            {{! Admin Navigation Sidebar }}
+            <div class="col-md-3 admin-sidebar">
+                {{#admin_navigation_html}}
+                    {{{admin_navigation_html}}}
+                {{/admin_navigation_html}}
+                {{^admin_navigation_html}}
+                    {{! Fallback admin navigation }}
+                    <div class="block_navigation admin-navigation-fallback">
+                        <div class="header">
+                            <h3><i class="fa fa-cog"></i> Site Administration</h3>
+                        </div>
+                        <div class="content">
+                            <ul class="admin-tree">
+                                <li><a href="/admin/"><i class="fa fa-home"></i> Administration</a></li>
+                                <li><a href="/admin/settings.php"><i class="fa fa-cog"></i> Site Settings</a></li>
+                                <li><a href="/admin/user.php"><i class="fa fa-users"></i> User Management</a></li>
+                                <li><a href="/admin/course/index.php"><i class="fa fa-book"></i> Course Management</a></li>
+                                <li><a href="/admin/plugins.php"><i class="fa fa-puzzle-piece"></i> Plugins</a></li>
+                                <li><a href="/admin/reports.php"><i class="fa fa-chart-bar"></i> Reports</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                {{/admin_navigation_html}}
+            </div>
+            
+            {{! Main Content Area }}
+            <div class="col-md-9 admin-content">
+                <section id="region-main" aria-label="{{#str}}content{{/str}}">
+                    {{#hasregionmainsettingsmenu}}
+                        <div class="region_main_settings_menu_proxy"></div>
+                    {{/hasregionmainsettingsmenu}}
+                    {{{ output.course_content_header }}}
+                    {{#headercontent}}
+                        {{> core/activity_header }}
+                    {{/headercontent}}
+                    {{#overflow}}
+                        <div class="container-fluid tertiary-navigation">
+                            <div class="navitem">
+                                {{> core/url_select}}
+                            </div>
+                        </div>
+                    {{/overflow}}
+                    {{{ output.main_content }}}
+                    {{{ output.activity_navigation }}}
+                    {{{ output.course_content_footer }}}
+                </section>
+            </div>
+        </div>
+    </div>
+</div>
+
+{{> theme_remui/common_end}}
+
+{{! Admin Layout Styles }}
+<style>
+.admin-layout-wrapper {
+    margin-left: 0;
+    width: 100%;
+    min-height: 100vh;
+    background: #f8f9fa;
+    max-width: none;
+    position: relative;
+    z-index: 1;
+}
+
+.admin-sidebar {
+    background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+    border-right: 3px solid #FF6B35;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.admin-navigation-wrapper,
+.admin-navigation-fallback {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.admin-navigation-wrapper .header,
+.admin-navigation-fallback .header {
+    background: linear-gradient(135deg, #FF6B35, #FF8C42);
+    color: white;
+    padding: 15px 20px;
+    margin: 0;
+}
+
+.admin-navigation-wrapper .header h3,
+.admin-navigation-fallback .header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.admin-navigation-wrapper .content,
+.admin-navigation-fallback .content {
+    padding: 20px;
+}
+
+.admin-tree {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.admin-tree li {
+    margin: 0;
+}
+
+.admin-tree a {
+    display: block;
+    padding: 12px 15px;
+    color: #495057;
+    text-decoration: none;
+    border-radius: 6px;
+    margin: 2px 0;
+    transition: all 0.3s ease;
+    border-left: 3px solid transparent;
+}
+
+.admin-tree a:hover {
+    background: linear-gradient(90deg, #FF6B35, #FF8C42);
+    color: white;
+    transform: translateX(3px);
+    text-decoration: none;
+    border-left-color: #2c3e50;
+}
+
+.admin-tree a i {
+    margin-right: 10px;
+    width: 16px;
+    text-align: center;
+}
+
+.admin-content {
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin: 20px 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .admin-layout-wrapper {
+        margin-left: 0;
+        width: 100%;
+        max-width: none;
+    }
+    
+    .admin-sidebar {
+        position: relative;
+        width: 100%;
+        min-height: auto;
+        margin-bottom: 20px;
+    }
+    
+    .admin-content {
+        margin: 10px 0;
+        padding: 15px;
+    }
+}
+</style>

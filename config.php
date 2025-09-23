@@ -48,12 +48,12 @@ $THEME->prescsscallback = 'theme_remui_kids_get_pre_scss';
 $THEME->layouts = array(
     // Most backwards compatible layout without the blocks - this is the layout used by default.
     'base' => array(
-        'file' => 'drawers.php',
+        'file' => 'clean_sidebar.php',
         'regions' => array(),
     ),
     // Standard layout with blocks, this is recommended for most pages with general information.
     'standard' => array(
-        'file' => 'drawers.php',
+        'file' => 'clean_sidebar.php',
         'regions' => array('side-pre'),
         'defaultregion' => 'side-pre',
     ),
@@ -65,13 +65,13 @@ $THEME->layouts = array(
         'options' => array('langmenu' => true),
     ),
     'coursecategory' => array(
-        'file' => 'drawers.php',
+        'file' => 'clean_sidebar.php',
         'regions' => array('side-pre'),
         'defaultregion' => 'side-pre',
     ),
     // Part of course, typical for modules - default page layout if $cm specified in require_login().
     'incourse' => array(
-        'file' => 'drawers.php',
+        'file' => 'clean_sidebar.php',
         'regions' => array('side-pre'),
         'defaultregion' => 'side-pre',
     ),
@@ -81,27 +81,27 @@ $THEME->layouts = array(
     //     'regions' => array('side-pre'),
     //     'defaultregion' => 'side-pre',
     // ),
-    // Server administration scripts.
+    // Server administration scripts - use clean sidebar layout.
     'admin' => array(
-        'file' => 'admin.php',
-        'regions' => array(),
-        'defaultregion' => '',
-    ),
-    // My courses page.
-    'mycourses' => array(
-        'file' => 'drawers.php',
+        'file' => 'clean_sidebar.php',
         'regions' => array('side-pre'),
         'defaultregion' => 'side-pre',
     ),
-    // My dashboard page - use admin layout for consistent design.
+    // My courses page.
+    'mycourses' => array(
+        'file' => 'clean_sidebar.php',
+        'regions' => array('side-pre'),
+        'defaultregion' => 'side-pre',
+    ),
+    // My dashboard page - use clean sidebar layout.
     'mydashboard' => array(
-        'file' => 'admin.php',
-        'regions' => array(),
-        'defaultregion' => '',
+        'file' => 'clean_sidebar.php',
+        'regions' => array('side-pre'),
+        'defaultregion' => 'side-pre',
     ),
     // My public page.
     'mypublic' => array(
-        'file' => 'drawers.php',
+        'file' => 'clean_sidebar.php',
         'regions' => array('side-pre'),
         'defaultregion' => 'side-pre',
     ),
@@ -150,7 +150,7 @@ $THEME->layouts = array(
     ),
     // The pagelayout used for reports.
     'report' => array(
-        'file' => 'drawers.php',
+        'file' => 'clean_sidebar.php',
         'regions' => array('side-pre'),
         'defaultregion' => 'side-pre',
     ),

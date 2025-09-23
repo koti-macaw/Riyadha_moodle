@@ -1,0 +1,148 @@
+{{!
+    @template theme_remui_kids/admin_drawers
+    Admin layout with proper navigation display
+}}
+
+{{> theme_remui/common_start}}
+
+<div id="page-content" class="pb-4 d-print-block admin-layout-wrapper">
+    <div id="region-main-box">
+        {{#hasregionmainsettingsmenu}}
+        <div id="region-main-settings-menu" class="d-print-none">
+            <div> {{{ regionmainsettingsmenu }}} </div>
+        </div>
+        {{/hasregionmainsettingsmenu}}
+        <section id="region-main" aria-label="{{#str}}content{{/str}}">
+            {{#hasregionmainsettingsmenu}}
+                <div class="region_main_settings_menu_proxy"></div>
+            {{/hasregionmainsettingsmenu}}
+            {{{ output.course_content_header }}}
+            {{#headercontent}}
+                {{> core/activity_header }}
+            {{/headercontent}}
+            {{#overflow}}
+                <div class="container-fluid tertiary-navigation">
+                    <div class="navitem">
+                        {{> core/url_select}}
+                    </div>
+                </div>
+            {{/overflow}}
+            {{{ output.main_content }}}
+            {{{ output.activity_navigation }}}
+            {{{ output.course_content_footer }}}
+        </section>
+    </div>
+</div>
+
+{{> theme_remui/common_end}}
+
+{{! Admin Layout Styles }}
+<style>
+.admin-layout-wrapper {
+    margin-left: 0;
+    width: 100%;
+    min-height: 100vh;
+    background: #f8f9fa;
+    max-width: none;
+    position: relative;
+    z-index: 1;
+}
+
+/* Ensure admin navigation is visible */
+.admin-sidebar {
+    background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+    border-right: 3px solid #FF6B35;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+    min-height: 100vh;
+}
+
+/* Admin navigation tree styles */
+.admin-tree {
+    padding: 20px;
+}
+
+.admin-tree a {
+    color: #495057;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: block;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin: 2px 0;
+}
+
+.admin-tree a:hover {
+    background: linear-gradient(90deg, #FF6B35, #FF8C42);
+    color: white;
+    transform: translateX(3px);
+    text-decoration: none;
+}
+
+.admin-tree a:focus {
+    outline: 2px solid #FF6B35;
+    outline-offset: 2px;
+}
+
+/* Fix anchor links in admin navigation */
+.admin-tree a[href*="#"] {
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+/* Admin content area */
+.admin-content {
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .admin-layout-wrapper {
+        margin-left: 0;
+        width: 100%;
+        max-width: none;
+    }
+    
+    .admin-content {
+        margin: 10px;
+        padding: 15px;
+    }
+    
+    .admin-sidebar {
+        position: relative;
+        width: 100%;
+        min-height: auto;
+    }
+}
+</style>
+
+<script>
+// Ensure admin navigation is properly displayed
+document.addEventListener('DOMContentLoaded', function() {
+    // Force admin navigation to be visible
+    const adminNav = document.querySelector('.block_navigation');
+    if (adminNav) {
+        adminNav.style.display = 'block';
+        adminNav.style.visibility = 'visible';
+    }
+    
+    // Ensure admin tree is visible
+    const adminTree = document.querySelector('.admin-tree');
+    if (adminTree) {
+        adminTree.style.display = 'block';
+        adminTree.style.visibility = 'visible';
+    }
+    
+    // Fix any hidden admin navigation elements
+    const hiddenNavElements = document.querySelectorAll('.block_navigation, .admin-tree, .admin-sidebar');
+    hiddenNavElements.forEach(function(element) {
+        if (element) {
+            element.style.display = 'block';
+            element.style.visibility = 'visible';
+        }
+    });
+});
+</script>

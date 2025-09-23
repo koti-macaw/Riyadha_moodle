@@ -234,6 +234,8 @@
     transition: all 0.3s ease;
     position: relative;
     border-left: 3px solid transparent;
+    cursor: pointer;
+    z-index: 1;
 }
 
 .nav-link:hover {
@@ -287,5 +289,41 @@
 .nav-link:hover .nav-text,
 .nav-link.active .nav-text {
     color: white;
+}
+
+/* Ensure navigation links are clickable */
+.nav-link:focus {
+    outline: 2px solid #FF6B35;
+    outline-offset: 2px;
+}
+
+.nav-link:active {
+    transform: translateX(2px);
+}
+
+/* Fix any potential z-index issues */
+.global-sidebar-navigation .nav-link {
+    position: relative;
+    z-index: 10;
+}
+
+/* Ensure proper link behavior */
+.nav-link[href] {
+    pointer-events: auto;
+}
+
+/* Debug styles for troubleshooting */
+.nav-link:hover::after {
+    content: attr(href);
+    position: absolute;
+    top: -30px;
+    left: 0;
+    background: rgba(0,0,0,0.8);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    z-index: 1000;
 }
 </style>
