@@ -15,7 +15,7 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Admin layout for remui_kids theme - Clean layout with Moodle navigation
+ * Admin layout for remui_kids theme - Clean admin layout without global sidebar
  *
  * @package    theme_remui_kids
  * @copyright  2025 Kodeit
@@ -24,26 +24,12 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-// Include global sidebar injection
-require_once($CFG->dirroot . '/theme/remui_kids/navigation/global_sidebar_inject.php');
-$sidebar_html = theme_remui_kids_inject_global_sidebar();
-
 // Use parent theme's common layout setup for proper Moodle navigation
 require_once($CFG->dirroot . '/theme/remui/layout/common.php');
 
 // Must be called before rendering the template
 require_once($CFG->dirroot . '/theme/remui/layout/common_end.php');
 
-// Add global sidebar to template context
-if (isloggedin()) {
-    $templatecontext['global_sidebar'] = $sidebar_html;
-}
-
-// Add main content to template context
-$templatecontext['maincontent'] = $OUTPUT->main_content();
-
-// Check if this is an admin page or dashboard
-$templatecontext['isadminpage'] = (strpos($PAGE->url->out(), '/admin/') !== false);
-
-// Render the admin template with proper Moodle navigation
-echo $OUTPUT->render_from_template('theme_remui_kids/admin_layout', $templatecontext);
+// For admin pages, use the standard Moodle admin layout
+// This ensures all admin navigation links work properly
+echo $OUTPUT->render_from_template('theme_remui/drawers', $templatecontext);

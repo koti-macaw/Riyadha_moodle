@@ -3,6 +3,281 @@
 // The parent theme styles are automatically inherited
 
 // ========================================
+// ADMIN NAVIGATION FIXES
+// ========================================
+
+// Ensure admin navigation links work properly
+.admin-sidebar {
+    .admin-tree {
+        a {
+            color: #495057;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            
+            &:hover {
+                color: #FF6B35;
+                background-color: rgba(255, 107, 53, 0.1);
+                text-decoration: none;
+            }
+            
+            &:focus {
+                outline: 2px solid #FF6B35;
+                outline-offset: 2px;
+            }
+        }
+        
+        // Fix anchor links in admin navigation
+        a[href*="#"] {
+            pointer-events: auto;
+            cursor: pointer;
+        }
+    }
+}
+
+// Admin page specific styles - Force admin navigation to be visible
+.pagelayout-admin {
+    // Force admin navigation block to be visible
+    .block_navigation {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        position: relative !important;
+        z-index: 1000 !important;
+        background: white !important;
+        border: 1px solid #e9ecef !important;
+        border-radius: 8px !important;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1) !important;
+        margin: 20px !important;
+        padding: 20px !important;
+    }
+    
+    // Ensure admin navigation content is visible
+    .block_navigation .content {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+    
+    // Force admin tree to be visible
+    .block_navigation .block_tree {
+        display: block !important;
+        visibility: visible !important;
+    }
+    
+    // Force admin tree items to be visible
+    .block_navigation .block_tree .tree_item {
+        display: block !important;
+        visibility: visible !important;
+    }
+    
+    // Force admin tree links to be visible
+    .block_navigation .block_tree a {
+        display: block !important;
+        visibility: visible !important;
+        color: #495057 !important;
+        text-decoration: none !important;
+        padding: 8px 12px !important;
+        border-radius: 6px !important;
+        margin: 2px 0 !important;
+        transition: all 0.3s ease !important;
+    }
+    
+    .block_navigation .block_tree a:hover {
+        background: linear-gradient(90deg, #FF6B35, #FF8C42) !important;
+        color: white !important;
+        transform: translateX(3px) !important;
+        text-decoration: none !important;
+    }
+    
+    // Fix anchor links specifically
+    .block_navigation .block_tree a[href*="#"] {
+        pointer-events: auto !important;
+        cursor: pointer !important;
+        position: relative !important;
+    }
+    
+    .block_navigation .block_tree a[href*="#"]:after {
+        content: "🔗" !important;
+        position: absolute !important;
+        right: 8px !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        font-size: 12px !important;
+        opacity: 0.6 !important;
+    }
+    
+    .block_navigation .block_tree a[href*="#"]:hover:after {
+        opacity: 1 !important;
+    }
+    
+    // Ensure anchor targets are visible
+    [id*="link"] {
+        scroll-margin-top: 100px !important;
+    }
+    
+    // Add smooth scrolling for anchor links
+    html {
+        scroll-behavior: smooth !important;
+    }
+}
+
+// Global admin navigation fixes - Force visibility on all admin pages
+body.path-admin,
+body.pagelayout-admin {
+    // Force admin navigation block to be visible
+    .block_navigation {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        position: relative !important;
+        z-index: 1000 !important;
+        background: white !important;
+        border: 1px solid #e9ecef !important;
+        border-radius: 8px !important;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1) !important;
+        margin: 20px !important;
+        padding: 20px !important;
+    }
+    
+    // Ensure admin navigation content is visible
+    .block_navigation .content {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+    
+    // Force admin tree to be visible
+    .block_navigation .block_tree {
+        display: block !important;
+        visibility: visible !important;
+    }
+    
+    // Force admin tree items to be visible
+    .block_navigation .block_tree .tree_item {
+        display: block !important;
+        visibility: visible !important;
+    }
+    
+    // Force admin tree links to be visible
+    .block_navigation .block_tree a {
+        display: block !important;
+        visibility: visible !important;
+        color: #495057 !important;
+        text-decoration: none !important;
+        padding: 8px 12px !important;
+        border-radius: 6px !important;
+        margin: 2px 0 !important;
+        transition: all 0.3s ease !important;
+    }
+    
+    .block_navigation .block_tree a:hover {
+        background: linear-gradient(90deg, #FF6B35, #FF8C42) !important;
+        color: white !important;
+        transform: translateX(3px) !important;
+        text-decoration: none !important;
+    }
+    
+    // Fix anchor links specifically
+    .block_navigation .block_tree a[href*="#"] {
+        pointer-events: auto !important;
+        cursor: pointer !important;
+        position: relative !important;
+    }
+    
+    .block_navigation .block_tree a[href*="#"]:after {
+        content: "🔗" !important;
+        position: absolute !important;
+        right: 8px !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        font-size: 12px !important;
+        opacity: 0.6 !important;
+    }
+    
+    .block_navigation .block_tree a[href*="#"]:hover:after {
+        opacity: 1 !important;
+    }
+    
+    // Ensure anchor targets are visible
+    [id*="link"] {
+        scroll-margin-top: 100px !important;
+    }
+    
+    // Add smooth scrolling for anchor links
+    html {
+        scroll-behavior: smooth !important;
+    }
+}
+
+// SIMPLE ADMIN NAVIGATION FIX - Force everything to be visible
+.block_navigation,
+.block_navigation *,
+.block_tree,
+.block_tree *,
+.navigation,
+.navigation * {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+// Force admin navigation links to be visible and clickable
+.block_navigation a,
+.block_tree a,
+.navigation a {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    color: #495057 !important;
+    text-decoration: none !important;
+    padding: 8px 12px !important;
+    border-radius: 6px !important;
+    margin: 2px 0 !important;
+    transition: all 0.3s ease !important;
+}
+
+.block_navigation a:hover,
+.block_tree a:hover,
+.navigation a:hover {
+    background: linear-gradient(90deg, #FF6B35, #FF8C42) !important;
+    color: white !important;
+    transform: translateX(3px) !important;
+    text-decoration: none !important;
+}
+
+// Force admin navigation block to be visible
+.block_navigation {
+    position: relative !important;
+    z-index: 1000 !important;
+    background: white !important;
+    border: 1px solid #e9ecef !important;
+    border-radius: 8px !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1) !important;
+    margin: 20px !important;
+    padding: 20px !important;
+}
+
+// Fix admin navigation tree links
+.admin-tree {
+    .admin-tree-item {
+        a {
+            display: block;
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin: 2px 0;
+            
+            &:hover {
+                background: linear-gradient(90deg, #FF6B35, #FF8C42);
+                color: white;
+                transform: translateX(3px);
+            }
+        }
+    }
+}
+
+// ========================================
 // MOODLE MAIN CONTENT OVERRIDE
 // ========================================
 

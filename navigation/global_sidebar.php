@@ -42,6 +42,21 @@ function theme_remui_kids_get_global_sidebar_data() {
     $current_pagetype = $PAGE->pagetype ?? '';
     $current_url = $PAGE->url->out(false);
     
+    // Debug: Log current URL for troubleshooting
+    if (is_siteadmin()) {
+        debugging("Current URL: " . $current_url, DEBUG_DEVELOPER);
+    }
+    
+    // Helper function to check if we're on admin pages
+    $is_admin_page = function($url) {
+        return (strpos($url, '/admin/') !== false);
+    };
+    
+    // Helper function to check specific admin subpages
+    $is_specific_admin_page = function($url, $specific_path) {
+        return (strpos($url, $specific_path) !== false);
+    };
+    
     // Determine user role
     $user_role = 'Student';
     if (is_siteadmin()) {
@@ -202,21 +217,23 @@ function theme_remui_kids_get_global_sidebar_data() {
                         'name' => 'System Settings',
                         'icon' => 'fa-cog',
                         'url' => $CFG->wwwroot . '/admin/settings.php',
-                        'active' => (strpos($current_url, '/admin/settings.php') !== false),
+                        'active' => $is_specific_admin_page($current_url, '/admin/settings.php'),
                         'badge' => null
                     ],
                     [
                         'name' => 'User Management',
                         'icon' => 'fa-users-cog',
                         'url' => $CFG->wwwroot . '/admin/user.php',
-                        'active' => (strpos($current_url, '/admin/user.php') !== false),
+                        'active' => $is_specific_admin_page($current_url, '/admin/user.php'),
                         'badge' => null
                     ],
                     [
                         'name' => 'Site Administration',
                         'icon' => 'fa-tools',
                         'url' => $CFG->wwwroot . '/admin/',
-                        'active' => (strpos($current_url, '/admin/') !== false && strpos($current_url, '/admin/settings.php') === false && strpos($current_url, '/admin/user.php') === false),
+                        'active' => ($is_admin_page($current_url) && 
+                                   !$is_specific_admin_page($current_url, '/admin/settings.php') && 
+                                   !$is_specific_admin_page($current_url, '/admin/user.php')),
                         'badge' => null
                     ]
                 ]
